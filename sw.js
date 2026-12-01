@@ -3,14 +3,16 @@
 // Menyimpan aset inti secara lokal agar aplikasi tetap cepat & bisa dibuka offline
 // ============================================================================
 
-const CACHE_NAME = 'lancar-laundry-v3-cache-1';
+const CACHE_NAME = 'lancar-laundry-v3-cache-2';
+const CACHE_NAME = 'lancar-laundry-v3-cache-3';
 
 // Daftar file lokal utama yang di-cache saat instalasi
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
-  './manifest.json'
+  './manifest.json',
+  './icons_lancar-laundry.jpeg'
 ];
 
 // Event Install: Simpan aset inti ke dalam Cache Storage
