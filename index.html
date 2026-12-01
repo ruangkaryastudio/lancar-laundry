@@ -8,7 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Lancar Laundry">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230284c7'/%3E%3Crect x='40' y='30' width='100' height='120' rx='15' fill='none' stroke='%23ffffff' stroke-width='9'/%3E%3Ccircle cx='90' cy='100' r='28' fill='none' stroke='%23ffffff' stroke-width='9'/%3E%3Ccircle cx='60' cy='50' r='5.5' fill='%23ffffff'/%3E%3Ccircle cx='78' cy='50' r='5.5' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/jpeg" href="icons_lancar-laundry.jpeg">
+    <link rel="apple-touch-icon" href="icons_lancar-laundry.jpeg">
     <title>Lancar Laundry - Kasir & Tracker</title>
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
@@ -107,8 +108,9 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-200">
-                    <i data-lucide="washing-machine" class="w-6 h-6"></i>
+                <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shadow-sm shrink-0">
+                    <img src="icons_lancar-laundry.jpeg" alt="Logo Lancar Laundry" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
+                    <i data-lucide="washing-machine" class="w-6 h-6 text-sky-600 hidden"></i>
                 </div>
                 <div>
                     <h1 id="headerStoreName" class="font-bold text-lg text-slate-800 leading-tight">Lancar Laundry</h1>
