@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0284c7">
+    <!-- Dukungan PWA Mode Aplikasi Mandiri untuk iOS / Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Lancar Laundry">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230284c7'/%3E%3Crect x='40' y='30' width='100' height='120' rx='15' fill='none' stroke='%23ffffff' stroke-width='9'/%3E%3Ccircle cx='90' cy='100' r='28' fill='none' stroke='%23ffffff' stroke-width='9'/%3E%3Ccircle cx='60' cy='50' r='5.5' fill='%23ffffff'/%3E%3Ccircle cx='78' cy='50' r='5.5' fill='%23ffffff'/%3E%3C/svg%3E">
     <title>Lancar Laundry - Kasir & Tracker</title>
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -124,12 +134,12 @@
                     <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Laporan
                 </button>
                 <button onclick="switchTab('pengaturan')" id="nav-desk-pengaturan" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 transition-all">
-                    <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
-                </button>
-            </nav>
-
-            <!-- Quick Sync Button (if URL configured) -->
+            <!-- Quick Sync & Install App Button -->
             <div class="flex items-center gap-2">
+                <button onclick="triggerPwaInstall()" id="installAppBtn" title="Install Aplikasi ke Layar Utama HP" class="hidden px-2.5 py-2 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white rounded-xl shadow-xs transition-all flex items-center gap-1.5 text-xs font-semibold">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    <span>Install App</span>
+                </button>
                 <button onclick="syncWithGoogleSheets(true)" id="quickSyncBtn" title="Sinkronisasi Google Sheets" class="hidden p-2 text-sky-600 hover:bg-sky-50 rounded-xl border border-sky-200 transition-all flex items-center gap-1.5 text-xs font-medium">
                     <i data-lucide="refresh-cw" class="w-4 h-4" id="quickSyncIcon"></i>
                     <span class="hidden sm:inline">Sync</span>
@@ -842,6 +852,33 @@
         </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- MODAL 4: PANDUAN INSTALL DI IPHONE / MANUAL BROWSER       -->
+    <!-- ========================================================= -->
+    <div id="iosInstallModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-sky-600"></i> Install ke Layar Utama HP
+                </h3>
+                <button type="button" onclick="closeModal('iosInstallModal')" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                <p>Pasang aplikasi <strong>Lancar Laundry</strong> di layar utama HP agar terbuka layar penuh tanpa bar browser:</p>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-2">
+                    <p><strong class="text-slate-800">Untuk iPhone (Safari):</strong><br>1. Ketuk ikon <strong>Bagikan (Share)</strong> di bagian bawah layar.<br>2. Gulir ke bawah dan pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.<br>3. Ketuk <strong>Tambah</strong>.</p>
+                    <hr class="border-slate-200">
+                    <p><strong class="text-slate-800">Untuk Android (Chrome):</strong><br>1. Ketuk menu <strong>titik tiga (⋮)</strong> di pojok kanan atas.<br>2. Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</p>
+                </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button type="button" onclick="closeModal('iosInstallModal')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -879,9 +916,47 @@
         let currentTxFilter = 'Semua';
         let currentEntryDateObj = new Date();
         let monthlyChartInstance = null;
+        let deferredInstallPrompt = null;
+
+        // Tangkap event instalasi PWA dari browser Android/Desktop
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const installBtn = document.getElementById('installAppBtn');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const installBtn = document.getElementById('installAppBtn');
+            if (installBtn) installBtn.classList.add('hidden');
+            showToast('Aplikasi Lancar Laundry berhasil ter-install di HP!');
+        });
+
+        async function triggerPwaInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                    document.getElementById('installAppBtn').classList.add('hidden');
+                }
+            } else {
+                document.getElementById('iosInstallModal').classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
 
         // --- 2. INISIALISASI APLIKASI ---
         document.addEventListener('DOMContentLoaded', () => {
+            // Tampilkan tombol Install App pada perangkat iOS Safari jika belum dalam mode standalone
+            const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isIos && !isStandalone) {
+                const installBtn = document.getElementById('installAppBtn');
+                if (installBtn) installBtn.classList.remove('hidden');
+            }
+
             if (!localStorage.getItem('ll_profile')) localStorage.setItem('ll_profile', JSON.stringify(storeProfile));
             if (!localStorage.getItem('ll_services')) localStorage.setItem('ll_services', JSON.stringify(services));
 
@@ -953,6 +1028,13 @@
             // Jika DEFAULT_GAS_URL sudah diisi, otomatis tarik data terbaru dari Google Sheets saat dibuka
             if (gasUrl) {
                 syncWithGoogleSheets(false);
+            }
+
+            // Registrasi Service Worker untuk dukungan PWA & Offline Cache
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('Registrasi Service Worker dilewati:', err);
+                });
             }
         });
 
