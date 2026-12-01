@@ -1,0 +1,25 @@
+{
+  "name": "Lancar Laundry - Kasir & Tracker",
+  "short_name": "Lancar Laundry",
+  "description": "Aplikasi Kasir, Tracking Cucian, Pengeluaran, dan Laporan Keuangan Lancar Laundry",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Crect x='42' y='32' width='108' height='128' rx='16' fill='none' stroke='%23ffffff' stroke-width='10'/%3E%3Ccircle cx='96' cy='106' r='30' fill='none' stroke='%23ffffff' stroke-width='10'/%3E%3Ccircle cx='64' cy='54' r='6' fill='%23ffffff'/%3E%3Ccircle cx='84' cy='54' r='6' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230284c7'/%3E%3Crect x='112' y='86' width='288' height='340' rx='42' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='282' r='80' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='170' cy='144' r='16' fill='%23ffffff'/%3E%3Ccircle cx='224' cy='144' r='16' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

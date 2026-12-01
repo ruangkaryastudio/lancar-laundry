@@ -1,0 +1,104 @@
+/* ============================================================================
+   Lancar Laundry - Custom Stylesheet & Thermal 58mm Print Rules
+   ============================================================================ */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Active Tab Indicators */
+.tab-active {
+    color: #0284c7;
+    border-bottom: 2px solid #0284c7;
+    background-color: #f0f9ff;
+}
+
+.mobile-nav-active {
+    color: #0284c7;
+}
+
+/* Subtle Fade-In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Thermal Printer 58mm Print Media Query */
+@media print {
+    body > *:not(#thermalReceiptPrintArea) {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 58mm !important;
+    }
+
+    #thermalReceiptPrintArea {
+        display: block !important;
+        width: 58mm !important;
+        max-width: 58mm !important;
+        margin: 0 !important;
+        padding: 2mm 2.5mm !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+    }
+
+    #thermalReceiptPrintArea * {
+        color: #000000 !important;
+        border-color: #000000 !important;
+    }
+
+    #thermalQrContainer canvas {
+        display: none !important;
+    }
+
+    #thermalQrContainer img {
+        margin: 0 auto !important;
+        display: block !important;
+        width: 104px !important;
+        height: 104px !important;
+    }
+
+    @page {
+        size: 58mm auto;
+        margin: 0mm;
+    }
+}
